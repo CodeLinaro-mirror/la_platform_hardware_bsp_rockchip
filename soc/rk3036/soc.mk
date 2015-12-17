@@ -44,7 +44,7 @@ BOARD_SEPOLICY_DIRS += \
        $(LOCAL_PATH)/sepolicy \
 
 # Set up the local kernel.
-TARGET_KERNEL_SRC := hardware/bsp/kernel/rockchip/rk-4.1
+TARGET_KERNEL_SRC := hardware/bsp/kernel/common/v4.1
 TARGET_KERNEL_DEFCONFIG := rk3036_kylin_defconfig
 TARGET_KERNEL_CONFIGS := $(realpath $(LOCAL_PATH)/soc.kconf)
 TARGET_KERNEL_DTB := rk3036-evb.dtb
