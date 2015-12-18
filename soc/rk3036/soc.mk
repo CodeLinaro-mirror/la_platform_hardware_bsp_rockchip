@@ -17,7 +17,7 @@
 # TODO(leecam): Make this automatic.
 LOCAL_PATH := hardware/bsp/rockchip/soc/rk3036
 
-# Arm32 device.
+# ARM32 device.
 TARGET_ARCH := arm
 TARGET_ARCH_VARIANT := armv7-a
 TARGET_CPU_VARIANT := generic
@@ -47,7 +47,6 @@ BOARD_SEPOLICY_DIRS += \
 TARGET_KERNEL_SRC := hardware/bsp/kernel/common/v4.1
 TARGET_KERNEL_DEFCONFIG := rk3036_kylin_defconfig
 TARGET_KERNEL_CONFIGS := $(realpath $(LOCAL_PATH)/soc.kconf)
-TARGET_KERNEL_DTB := rk3036-evb.dtb
 
 # Default Keystore HAL
 DEVICE_PACKAGES += \
