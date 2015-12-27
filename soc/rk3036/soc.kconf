@@ -13,3 +13,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
+
+CONFIG_BCMDHD=y
+CONFIG_BCMDHD_FW_PATH="/system/vendor/firmware/fw_bcm43438a0_apsta.bin"
+CONFIG_BCMDHD_NVRAM_PATH="/system/vendor/firmware/nvram_ap6212.txt"
+CONFIG_BCMDHD_SDIO_IRQ=y
+CONFIG_EMAC_ROCKCHIP=y
+CONFIG_SND_SOC_RT5616=y
+
