@@ -47,7 +47,8 @@ BOARD_SEPOLICY_DIRS += \
 TARGET_KERNEL_SRC := hardware/bsp/kernel/common/v4.1
 TARGET_KERNEL_DEFCONFIG := rk3036_kylin_defconfig
 TARGET_KERNEL_CONFIGS := $(realpath $(LOCAL_PATH)/soc.kconf)
-TARGET_KERNEL_DTB := rk3036-evb.dtb
+TARGET_KERNEL_DTB := rk3036-kylin.dtb
+TARGET_KERNEL_DTB_APPEND := true
 
 # Default Keystore HAL
 DEVICE_PACKAGES += \
