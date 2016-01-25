@@ -14,8 +14,12 @@
  * limitations under the License.
  */
 
-#define LOG_TAG "modules.audio.audio_hal"
-/*#define LOG_NDEBUG 0*/
+#if TARGET_AUDIO_PRIMARY
+#define LOG_TAG "modules.audio.audio_hal.primary"
+#else
+#define LOG_TAG "modules.audio.audio_hal.usb"
+#endif
+#define LOG_NDEBUG 0
 
 #include <errno.h>
 #include <inttypes.h>
