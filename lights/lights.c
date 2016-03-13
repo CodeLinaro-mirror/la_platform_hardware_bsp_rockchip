@@ -33,8 +33,7 @@
 static pthread_once_t g_init = PTHREAD_ONCE_INIT;
 static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
 
-char const* const LED1_LED_FILE
-        = "/sys/class/leds/leds/brightness";
+char const* const LED1_LED_FILE = "/sys/class/leds/kylin:red:led/brightness";
 
 /**
  * device methods
