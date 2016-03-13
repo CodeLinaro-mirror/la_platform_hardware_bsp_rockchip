@@ -68,10 +68,27 @@ static int set_light_notifications(struct light_device_t* dev,
     if(!dev) {
         return -1;
     }
+
     pthread_mutex_lock(&g_lock);
-    err = write_int(LED1_LED_FILE, SET_LIGHT(state->color));
+    switch (state->flashMode) {
+        case LIGHT_FLASH_NONE:
+            err = write_int(LED1_LED_FILE, SET_LIGHT(state->color));
+            break;
+
+        /** Doesn't support flash. */
+        case LIGHT_FLASH_TIMED:
+        default:
+            err = -EINVAL;
+    }
     pthread_mutex_unlock(&g_lock);
     return err;
+}
+
+/** Not available on Kylin. */
+static int set_light_unavailable(struct light_device_t* dev,
+        struct light_state_t const* state)
+{
+    return -EINVAL;
 }
 
 /** Close the lights device */
@@ -99,6 +116,15 @@ static int open_lights(const struct hw_module_t* module, char const* name,
 
     if (0 == strcmp(LIGHT_ID_NOTIFICATIONS, name))
         set_light = set_light_notifications;
+    else if (0 == strcmp(LIGHT_ID_ATTENTION, name))
+        set_light = set_light_notifications;
+    else if (0 == strcmp(LIGHT_ID_BUTTONS, name))
+        set_light = set_light_unavailable;
+    else if (0 == strcmp(LIGHT_ID_BLUETOOTH, name))
+        set_light = set_light_unavailable;
+    else if (0 == strcmp(LIGHT_ID_WIFI, name))
+        set_light = set_light_unavailable;
+    else
         return -EINVAL;
 
     pthread_once(&g_init, init_globals);
