@@ -33,8 +33,7 @@
 static pthread_once_t g_init = PTHREAD_ONCE_INIT;
 static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
 
-char const* const LED1_LED_FILE
-        = "/sys/class/leds/leds/brightness";
+char const* const LED1_LED_FILE = "/sys/class/leds/kylin:red:led/brightness";
 
 /**
  * device methods
@@ -99,6 +98,7 @@ static int open_lights(const struct hw_module_t* module, char const* name,
 
     if (0 == strcmp(LIGHT_ID_NOTIFICATIONS, name))
         set_light = set_light_notifications;
+    else
         return -EINVAL;
 
     pthread_once(&g_init, init_globals);
